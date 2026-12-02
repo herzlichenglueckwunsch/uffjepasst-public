@@ -1,0 +1,16 @@
+# Hochgeladene Bilder (Logos, Favicons, Sponsoren): nur ausliefern, nie ausfuehren
+Options -Indexes
+<FilesMatch "\.(php|phtml|phar|php[0-9]|cgi|pl|py|sh|htaccess)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'"
+  Header always set X-Content-Type-Options "nosniff"
+</IfModule>
+# Eigene Schriften aus dem Manager
+<IfModule mod_mime.c>
+  AddType font/woff2 .woff2
+  AddType font/woff .woff
+  AddType font/ttf .ttf
+  AddType font/otf .otf
+</IfModule>

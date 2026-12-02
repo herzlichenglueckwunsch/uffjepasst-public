@@ -1,0 +1,64 @@
+{
+  "name": "sicherissicher-manager",
+  "productName": "sicherissicher Manager",
+  "version": "2.2.0",
+  "description": "Manager für uffjepasst (uffjepasst.de, safespaceforall.de, sicherissicher.de) – Events, Meldungen, Flyer, Seiten, Design, Statistik, Veröffentlichen",
+  "main": "shell/main.js",
+  "author": "benedikt baumgartl",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "node ../tools/prepare-bundle.js && electron .",
+    "bauen": "node ../tools/prepare-bundle.js && electron-builder --win --x64",
+    "update": "node ../tools/release.js"
+  },
+  "dependencies": {
+    "basic-ftp": "^5.0.5"
+  },
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "de.sicherissicher.manager",
+    "productName": "uffjepasst Manager",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "shell/**/*",
+      "bundle/**/*",
+      "package.json",
+      "!**/*.map"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "uffjepasst Manager",
+      "artifactName": "uffjepasst-Manager-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "uffjepasst-Manager-${version}-portable.${ext}"
+    }
+  }
+}

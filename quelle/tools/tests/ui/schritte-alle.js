@@ -1,0 +1,43 @@
+// Rundgang durch alle Bereiche. [name, javascript, wartezeit ms]
+const klick = (sel) => `(function(){var e=document.querySelector(${JSON.stringify(sel)}); if(!e) return 'FEHLT: ${sel.replace(/'/g, '')}'; e.click(); return 'ok';})()`;
+const klickText = (sel, text) => `(function(){var e=[...document.querySelectorAll(${JSON.stringify(sel)})].find(function(x){return x.textContent.indexOf(${JSON.stringify(text)})>=0}); if(!e) return 'FEHLT: ${text}'; e.click(); return 'ok';})()`;
+const fehlerBox = `(document.querySelector('.hinweis-box.gefahr')||{}).textContent||''`;
+
+module.exports = [
+  ['01-uebersicht', `M.zeige('uebersicht').then(function(){return document.querySelectorAll('.kachel').length+' Kacheln'})`, 2500],
+  ['02-events', `M.zeige('events')`, 1500],
+  ['03-event-detail', klick('.werkbank .links .listeneintrag'), 2200],
+  ['04-event-unten', `(function(){var r=document.querySelector('.werkbank .rechts'); r.scrollTop=r.scrollHeight; return document.querySelectorAll('.tabelle tbody tr').length+' Team-Zeilen'})()`, 800],
+  ['05-meldungen', `M.zeige('meldungen').then(function(){return document.querySelectorAll('.listeneintrag').length+' Meldungen'})`, 2000],
+  ['06-meldung-detail', klickText('.listeneintrag', 'Bar'), 2500],
+  ['07-notruf', klickText('.listeneintrag', 'NOTRUF'), 2000],
+  ['08-flyer', `M.zeige('flyer')`, 3500],
+  ['09-flyer-layer', klickText('.vorlage-kachel', 'Layer'), 2500],
+  ['10-flyer-nacht-a4', `(function(){[...document.querySelectorAll('.vorlage-kachel')].find(function(x){return x.textContent.indexOf('Nacht')>=0}).click(); return 'ok'})()`, 2500],
+  ['11-flyer-signal', klickText('.vorlage-kachel', 'Signal'), 2500],
+  ['12-seiten', `M.zeige('seiten')`, 3000],
+  ['13-seiten-info', `(function(){var s=document.querySelector('.werkbank .links select'); s.value='info'; s.dispatchEvent(new Event('change')); return 'ok'})()`, 3000],
+  ['14-seiten-block-offen', klick('.block .block-kopf'), 2500],
+  ['15-seiten-kopf-fuss', klickText('.segment button', 'Kopf & Fuß'), 2500],
+  ['16-seiten-recht', klickText('.segment button', 'Rechtliches'), 2500],
+  ['17-design', `M.zeige('design')`, 3500],
+  ['18-design-plakat', `(function(){var b=[...document.querySelectorAll('.preset')].find(function(x){return x.textContent.indexOf('Layer')>=0}); M.frage=function(){return Promise.resolve(true)}; b.click(); return 'ok'})()`, 3500],
+  ['19-design-farben', klickText('.segment button', 'Farben'), 2500],
+  ['20-design-schrift', klickText('.segment button', 'Schrift'), 3000],
+  ['21-design-effekte', klickText('.segment button', 'Effekte'), 2500],
+  ['22-design-icons', klickText('.segment button', 'Icons'), 1500],
+  ['23-einnahmen', `M.zeige('einnahmen')`, 2000],
+  ['24-statistik', `M.zeige('statistik')`, 2500],
+  ['25-team', `M.zeige('team')`, 2000],
+  ['26-team-sms', klickText('.segment button', 'SMS'), 1500],
+  ['27-team-sms-twilio', `(function(){var s=[...document.querySelectorAll('select')].find(function(x){return x.querySelector('option[value=twilio]')}); s.value='twilio'; s.dispatchEvent(new Event('change')); return 'ok'})()`, 1200],
+  ['28-team-alarm', klickText('.segment button', 'Alarm & Push'), 1200],
+  ['29-system', `M.zeige('system')`, 2500],
+  ['30-system-pruefen', klickText('.knopf', 'Jetzt prüfen'), 4000],
+  ['31-system-updates', klickText('.segment button', 'Updates'), 1500],
+  ['32-system-schluessel', klickText('.segment button', 'Schlüssel'), 1500],
+  ['33-system-manager', klickText('.segment button', 'Manager & Projekte'), 1500],
+  ['34-projektmenue', klick('.projekt-knopf'), 1000],
+  ['35-projekt2', `(function(){document.querySelector('.projekt-menue')&&document.querySelector('.projekt-menue').remove(); var b=[...document.querySelectorAll('.projekt-menue .eintrag')]; return M.k('projekt.liste').then(function(l){ return M.k('projekt.get', l[1].id) }).then(function(p){ M.S.projekt=p; M.zeige('design'); return p.name })})()`, 3500],
+  ['36-fehler', fehlerBox, 300],
+];

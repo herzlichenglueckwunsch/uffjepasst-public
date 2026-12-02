@@ -1,0 +1,7 @@
+# Minimale OpenSSL-Konfiguration – nur damit openssl_pkey_new() auch auf Servern
+# ohne eigene openssl.cnf (z. B. manche Windows-PHP-Builds) Schluessel erzeugen kann.
+[ req ]
+default_bits = 2048
+default_md = sha256
+distinguished_name = req_dn
+[ req_dn ]

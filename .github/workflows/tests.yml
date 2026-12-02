@@ -1,0 +1,38 @@
+# Automatische Tests bei jedem Push und Pull Request.
+# Website (PHP 8.3 + SQLite) und Manager-Kern (inkl. echter FTP-Installation
+# auf einen lokalen Testserver). Die Oberflächentests (Electron) laufen nur lokal.
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite, sqlite3, sodium, openssl, gd, curl, mbstring, fileinfo, exif
+          coverage: none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Abhängigkeiten
+        run: |
+          npm ci --prefix quelle/tools
+          npm ci --prefix quelle/tools/tests/ftp
+          npm ci --prefix quelle/manager --omit=dev
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+
+      - name: Website
+        run: node quelle/tools/tests/site.test.js
+
+      - name: Manager-Kern
+        run: node quelle/tools/tests/manager-core.test.js

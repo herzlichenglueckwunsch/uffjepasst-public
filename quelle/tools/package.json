@@ -1,0 +1,12 @@
+{
+  "name": "sicherissicher-v2-werkzeuge",
+  "private": true,
+  "description": "Werkzeuge: Icons erzeugen, Release bauen, Tests",
+  "scripts": {
+    "icons": "node icons.js",
+    "test": "node tests/alle.js"
+  },
+  "dependencies": {
+    "sharp": "^0.34.2"
+  }
+}

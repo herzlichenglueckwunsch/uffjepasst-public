@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Ebene_1" data-name="Ebene 1" xmlns="http://www.w3.org/2000/svg" width="148mm" height="210mm" viewBox="0 0 419.53 595.28">
+  <defs>
+    <style>
+      .cls-1 { fill: #2e3192; }
+      .cls-2 { fill: #39b54a; }
+      .cls-3 { fill: #fff; font-family: Kirilir, sans-serif; font-size: 44px; }
+      .cls-4 { fill: #ff0000; }
+      .cls-5 { fill: #ffffff; font-family: 'Space Mono'; font-size: 13px; }
+    </style>
+  </defs>
+  <rect class="cls-1" width="419.53" height="595.28"/>
+  <rect class="cls-4" x="34" y="230" width="270" height="270"/>
+  <g transform="translate(20 10)">
+    <rect class="cls-2" x="24" y="210" width="270" height="270"/>
+    <rect id="qr" data-name="qr" x="44" y="230" width="230" height="230" fill="#cccccc"/>
+  </g>
+  <text id="titel" data-name="titel" class="cls-3" transform="translate(34 110)"><tspan x="0" y="0">Titel hier</tspan></text>
+  <text class="cls-5" transform="translate(34 160)"><tspan x="0" y="0">{{untertitel}}</tspan></text>
+  <text class="cls-5" transform="translate(34 540)"><tspan x="0" y="0">www.beispiel.de/e/test</tspan></text>
+  <rect id="logo" data-name="logo" x="300" y="520" width="90" height="45" fill="none" stroke="#fff"/>
+</svg>

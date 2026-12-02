@@ -1,0 +1,33 @@
+# --- Geheimnisse: NIE ins Repo ---
+quelle/tools/schluessel/
+*.pem
+!quelle/manager/shell/pubkey.pem
+quelle/website/_data/*
+!quelle/website/_data/.htaccess
+*.sqlite
+*.sqlite-*
+sicherissicher-schluessel-*.json
+uffjepasst-schluessel-*.json
+.env*
+
+# --- Hochgeladenes der Website (nur die Schutzregel bleibt) ---
+quelle/website/assets/media/*
+!quelle/website/assets/media/.htaccess
+
+# --- Abhängigkeiten & Gebautes ---
+node_modules/
+quelle/manager/dist/
+quelle/manager/bundle/site-code/
+quelle/manager/bundle/core/update-pubkey.pem
+ABLIEFERUNG/1_MANAGER_INSTALLIEREN/*.exe
+ABLIEFERUNG/2_WEBSITE_PAKET/*.zip
+ABLIEFERUNG/3_MANAGER_UPDATES/*/
+
+# --- Testausgaben ---
+quelle/tools/tests/ui/ausgabe*/
+
+# --- System ---
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log

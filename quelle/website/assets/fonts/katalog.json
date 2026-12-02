@@ -1,0 +1,24 @@
+{
+  "hinweis": "Alle Schriften liegen selbst gehostet in diesem Ordner. Kein Google-Fonts-Abruf, kein CDN. OFL-1.1 = kommerziell frei nutzbar, Lizenztexte in lizenzen/.",
+  "schriften": [
+    {"id":"inter","name":"Inter","kategorie":"sans","weights":[400,700],"lizenz":"OFL-1.1","stack":"system-ui, sans-serif","beschreibung":"Neutral, sehr gut lesbar, Allzweck"},
+    {"id":"manrope","name":"Manrope","kategorie":"sans","weights":[400,700],"lizenz":"OFL-1.1","stack":"system-ui, sans-serif","beschreibung":"Modern, rund, freundlich"},
+    {"id":"dm-sans","name":"DM Sans","kategorie":"sans","weights":[400,700],"lizenz":"OFL-1.1","stack":"system-ui, sans-serif","beschreibung":"Geometrisch, ruhig"},
+    {"id":"space-grotesk","name":"Space Grotesk","kategorie":"sans","weights":[400,700],"lizenz":"OFL-1.1","stack":"system-ui, sans-serif","beschreibung":"Technisch mit Charakter"},
+    {"id":"outfit","name":"Outfit","kategorie":"sans","weights":[400,700],"lizenz":"OFL-1.1","stack":"system-ui, sans-serif","beschreibung":"Geometrisch, plakativ in fett"},
+    {"id":"bricolage-grotesque","name":"Bricolage Grotesque","kategorie":"sans","weights":[400,700],"lizenz":"OFL-1.1","stack":"system-ui, sans-serif","beschreibung":"Eigenwillig, editorial"},
+    {"id":"syne","name":"Syne","kategorie":"sans","weights":[400,700],"lizenz":"OFL-1.1","stack":"system-ui, sans-serif","beschreibung":"Kunstszene, breit in fett"},
+    {"id":"atkinson-hyperlegible","name":"Atkinson Hyperlegible","kategorie":"sans","weights":[400,700],"lizenz":"OFL-1.1","stack":"system-ui, sans-serif","beschreibung":"Für Sehschwäche entwickelt – beste Wahl für Lesbarkeit"},
+    {"id":"lexend","name":"Lexend","kategorie":"sans","weights":[400,700],"lizenz":"OFL-1.1","stack":"system-ui, sans-serif","beschreibung":"Weit gesetzt, leicht zu lesen"},
+    {"id":"archivo","name":"Archivo","kategorie":"sans","weights":[400,700],"lizenz":"OFL-1.1","stack":"system-ui, sans-serif","beschreibung":"Grotesk, kräftig, plakattauglich"},
+    {"id":"unbounded","name":"Unbounded","kategorie":"display","weights":[400,700],"lizenz":"OFL-1.1","stack":"system-ui, sans-serif","beschreibung":"Breit und rund – nur für Überschriften"},
+    {"id":"anton","name":"Anton","kategorie":"display","weights":[400],"lizenz":"OFL-1.1","stack":"Impact, sans-serif","beschreibung":"Schmal, laut, Plakat – nur Überschriften"},
+    {"id":"bebas-neue","name":"Bebas Neue","kategorie":"display","weights":[400],"lizenz":"OFL-1.1","stack":"Impact, sans-serif","beschreibung":"Nur Großbuchstaben – nur Überschriften"},
+    {"id":"fraunces","name":"Fraunces","kategorie":"serif","weights":[400,700],"lizenz":"OFL-1.1","stack":"Georgia, serif","beschreibung":"Weiche Serife mit Wärme"},
+    {"id":"instrument-serif","name":"Instrument Serif","kategorie":"serif","weights":[400],"lizenz":"OFL-1.1","stack":"Georgia, serif","beschreibung":"Schmal, elegant – nur Überschriften"},
+    {"id":"dm-serif-display","name":"DM Serif Display","kategorie":"serif","weights":[400],"lizenz":"OFL-1.1","stack":"Georgia, serif","beschreibung":"Kontrastreich – nur Überschriften"},
+    {"id":"young-serif","name":"Young Serif","kategorie":"serif","weights":[400],"lizenz":"OFL-1.1","stack":"Georgia, serif","beschreibung":"Freundliche Buchschrift"},
+    {"id":"space-mono","name":"Space Mono","kategorie":"mono","weights":[400,700],"lizenz":"OFL-1.1","stack":"ui-monospace, monospace","beschreibung":"Schreibmaschine mit Haltung"},
+    {"id":"jetbrains-mono","name":"JetBrains Mono","kategorie":"mono","weights":[400,700],"lizenz":"OFL-1.1","stack":"ui-monospace, monospace","beschreibung":"Sachlich, gut für Codes und Kennungen"}
+  ]
+}

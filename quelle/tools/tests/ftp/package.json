@@ -1,0 +1,1 @@
+{"name":"sis-ftptest","private":true,"description":"Lokaler FTP-Server nur für die Manager-Tests","dependencies":{"ftp-srv":"^4.6.3"}}

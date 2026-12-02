@@ -1,0 +1,34 @@
+# safespaceforall / sicherissicher – Webserver-Regeln (Apache/LiteSpeed, Hostinger)
+# Alles, was keine echte Datei ist, geht an index.php.
+
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Immer https (Hostinger stellt das Zertifikat kostenlos)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Programm- und Datenordner sind nie direkt erreichbar
+  RewriteRule ^_(app|data)(/|$) - [F,L]
+
+  # Manager-Updates liegen als echte Dateien unter /manager/
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+
+  RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+# Keine Zugriffsprotokolle auf IP-Ebene durch PHP; Server-Logs siehe Doku.
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "no-referrer"
+</IfModule>
+
+<FilesMatch "\.(sqlite|db|sqlite3|log|bak|ini|md)$">
+  Require all denied
+</FilesMatch>
