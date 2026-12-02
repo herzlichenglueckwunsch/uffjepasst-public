@@ -1,7 +1,7 @@
 {
   "name": "sicherissicher-manager",
   "productName": "sicherissicher Manager",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Manager für uffjepasst (uffjepasst.de, safespaceforall.de, sicherissicher.de) – Events, Meldungen, Flyer, Seiten, Design, Statistik, Veröffentlichen",
   "main": "shell/main.js",
   "author": "benedikt baumgartl",

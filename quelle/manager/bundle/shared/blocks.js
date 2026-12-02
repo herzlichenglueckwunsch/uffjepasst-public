@@ -68,7 +68,9 @@
       { key: 'text', label: 'Text', art: 'markdown' },
       KNOPF,
       { key: 'codeFeld', label: 'Event-Code-Feld anzeigen', art: 'bool' },
-      { key: 'bild', label: 'Bild darunter', art: 'bild' }] },
+      { key: 'bild', label: 'Bild', art: 'bild' },
+      { key: 'bildSeite', label: 'Bild neben dem Text statt darunter', art: 'bool' },
+      { key: 'sticker', label: 'Sticker (runder Stempel, kurz!)', art: 'text', platzhalter: 'z. B. Anonym & ohne App' }] },
     text: { name: 'Text', beschreibung: 'Überschrift und Fließtext', felder: [
       { key: 'titel', label: 'Überschrift', art: 'text' }, { key: 'text', label: 'Text', art: 'markdown' }] },
     karten: { name: 'Karten', beschreibung: 'Mehrere Punkte nebeneinander', felder: [
@@ -104,6 +106,19 @@
     spenden: { name: 'Spenden-Knopf', beschreibung: 'Knopf zum Unterstützen (Reiter Einnahmen)', felder: [{ key: 'titel', label: 'Überschrift', art: 'text' }, { key: 'text', label: 'Text', art: 'markdown' }] },
     rechtstext: { name: 'Rechtstext', beschreibung: 'Langer Text mit Zwischenüberschriften', felder: [
       { key: 'titel', label: 'Überschrift', art: 'text' }, { key: 'text', label: 'Text (## für Zwischenüberschriften)', art: 'markdown', gross: true }] },
+    laufband: { name: 'Laufband', beschreibung: 'Text läuft quer über die Seite – wie Absperrband', felder: [
+      { key: 'text', label: 'Text (Teile mit · trennen)', art: 'text', platzhalter: 'Anonym melden · Ohne App · Hilfe kommt' },
+      { key: 'schraeg', label: 'Schräg gestellt', art: 'bool' },
+      { key: 'tempo', label: 'Tempo', art: 'select', optionen: [['langsam', 'langsam'], ['normal', 'normal'], ['schnell', 'schnell']] }] },
+    zahlen: { name: 'Zahlen', beschreibung: 'Große Zahlen mit kurzer Erklärung', felder: [
+      { key: 'titel', label: 'Überschrift', art: 'text' },
+      { key: 'items', label: 'Zahlen', art: 'liste', felder: [{ key: 'zahl', label: 'Zahl / kurzes Wort', art: 'text' }, { key: 'text', label: 'Erklärung', art: 'text' }] }] },
+    grafik: { name: 'Grafik groß', beschreibung: 'Großes Motiv, auf Wunsch schräg mit hartem Schatten', felder: [
+      { key: 'bild', label: 'Bild (leer = uffjepasst-Motiv)', art: 'bild' },
+      { key: 'alt', label: 'Beschreibung (für Screenreader)', art: 'text' },
+      { key: 'kippen', label: 'Leicht schräg stellen', art: 'bool' },
+      { key: 'schatten', label: 'Harter Schatten', art: 'bool' },
+      { key: 'breite', label: 'Breite', art: 'select', optionen: [['voll', 'volle Breite'], ['mittel', 'mittel'], ['schmal', 'schmal']] }] },
     trenner: { name: 'Trennlinie', beschreibung: 'Dünne Linie', felder: [] },
     html: { name: 'Eigenes HTML', beschreibung: 'Für Fortgeschrittene. Skripte laufen auf der Website nicht.', felder: [{ key: 'html', label: 'HTML', art: 'textarea', gross: true }] },
   };
@@ -136,9 +151,30 @@
     var cls = 'blk blk-' + t + stilKlassen(b);
     switch (t) {
       case 'hero':
-        inner = (b.eyebrow ? '<span class="eyebrow">' + esc(b.eyebrow) + '</span>' : '') + kopf(b, i === 0 ? 'h1' : 'h2')
-          + (b.text ? '<div class="lead">' + markdown(b.text) + '</div>' : '') + knoepfe(b.knoepfe) + (b.codeFeld ? codeFeld() : '')
-          + (bildUrl(b.bild) ? '<div class="hero-bild"><img src="' + esc(bildUrl(b.bild)) + '" alt="' + esc(b.bildAlt || '') + '"></div>' : '');
+        var heroText = (b.eyebrow ? '<span class="eyebrow">' + esc(b.eyebrow) + '</span>' : '') + kopf(b, i === 0 ? 'h1' : 'h2')
+          + (b.text ? '<div class="lead">' + markdown(b.text) + '</div>' : '') + knoepfe(b.knoepfe) + (b.codeFeld ? codeFeld() : '');
+        var heroBild = bildUrl(b.bild) ? '<div class="hero-bild"><img src="' + esc(bildUrl(b.bild)) + '" alt="' + esc(b.bildAlt || '') + '"></div>' : '';
+        if (heroBild && b.bildSeite) { cls += ' mit-seitenbild'; inner = '<div class="hero-text">' + heroText + '</div>' + heroBild; }
+        else inner = heroText + heroBild;
+        if (b.sticker) inner = '<span class="sticker">' + esc(b.sticker) + '</span>' + inner;
+        break;
+      case 'laufband':
+        var teile = String(b.text || '').split(/\s*[·|]\s*/).filter(Boolean);
+        if (!teile.length) return '';
+        var lauf = teile.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('<span class="laufband-stern" aria-hidden="true">✱</span>') + '<span class="laufband-stern" aria-hidden="true">✱</span>';
+        // Inhalt doppelt, damit die Schleife nahtlos läuft; Screenreader lesen nur den Text einmal
+        return '<section class="blk blk-laufband' + (b.schraeg ? ' schraeg' : '') + ' tempo-' + esc(b.tempo || 'normal') + stilKlassen(b) + '">'
+          + '<p class="sr-only">' + esc(teile.join(' · ')) + '</p>'
+          + '<div class="laufband" aria-hidden="true"><div class="laufband-spur"><div class="laufband-teil">' + lauf + '</div><div class="laufband-teil">' + lauf + '</div></div></div></section>';
+      case 'zahlen':
+        inner = kopf(b) + '<div class="zahlen">' + (b.items || []).map(function (k) {
+          return '<div class="zahl-eintrag"><span class="zahl">' + esc(k.zahl) + '</span><span class="zahl-text">' + esc(k.text) + '</span></div>';
+        }).join('') + '</div>';
+        break;
+      case 'grafik':
+        var gUrl = bildUrl(b.bild) || '/assets/art/uffjepasst-motiv.svg';
+        cls += ' breite-' + (b.breite || 'mittel') + (b.kippen ? ' kippen' : '') + (b.schatten ? ' hart' : '');
+        inner = '<figure class="grafik"><img src="' + esc(gUrl) + '" alt="' + esc(b.alt || '') + '" loading="lazy"></figure>';
         break;
       case 'text':
         cls += ' blk-schmal';

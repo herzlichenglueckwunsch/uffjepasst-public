@@ -75,7 +75,7 @@
     fonts: { head: 'anton', body: 'archivo', mono: 'space-mono', headWeight: 400, headCase: 'uppercase', headTracking: 0.01, bodySize: 17 },
     shape: { radius: 0, radiusSm: 0, btnRadius: 0, border: 2, maxw: 1120 },
     effects: { grain: 0.06, glow: 0, glass: 0, offset: 0, offsetColor: '#111111', offsetColor2: '', anim: false, shadow: 'hart' },
-    stil: { deko: 'band', akzent: 'balken', knopfGross: true },
+    stil: { deko: 'band', akzent: 'balken', knopfGross: true, hintergrund: 'muster', muster: 'punkte', musterStaerke: 0.09, h1: 'riesig', einblenden: true },
   };
 
   /* Weitere Gestaltung, die über Farben/Schriften/Formen hinausgeht */

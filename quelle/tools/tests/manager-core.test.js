@@ -126,6 +126,22 @@ function freePort() {
     await k['veroeffentlichen'](p1.id);
     P.check('Entfernte Seite wird auf dem Server gelöscht', (await get('/presse')).status === 404);
 
+    P.abschnitt('uffjepasst-Stil');
+    const uffStart = k['entwurf.standardseiten'](p1.id, '', 'uffjepasst')[0];
+    const typen = uffStart.blocks.map((b) => b.typ);
+    P.check('Vorlage mit Laufband und Zahlen', typen.includes('laufband') && typen.includes('zahlen') && uffStart.blocks[0].sticker, typen);
+    const ohneStart = e.seiten.filter((s) => s.slug !== '');
+    k['entwurf.speichern'](p1.id, 'seiten', [Object.assign({}, e.seiten.find((s) => s.slug === ''), { blocks: uffStart.blocks.concat([{ typ: 'grafik', kippen: true, schatten: true, breite: 'schmal' }]) })].concat(ohneStart));
+    await k['veroeffentlichen'](p1.id);
+    const uff = await get('/');
+    P.check('Laufband, Sticker, Zahlen, Grafik gerendert', /blk-laufband schraeg/.test(uff.text) && /class="sticker"/.test(uff.text) && /class="zahl"/.test(uff.text) && /blk-grafik breite-schmal kippen hart/.test(uff.text), uff.text.length);
+    P.check('Laufband-Text für Screenreader einmal lesbar', /class="sr-only">Uffjepasst aufeinander/.test(uff.text) && /aria-hidden="true"/.test(uff.text));
+    P.check('uffjepasst-Start ohne Inline-Stile (CSP)', !/style="/.test(uff.text));
+    const motiv = await get('/assets/art/uffjepasst-motiv.svg');
+    P.check('Motiv wird ausgeliefert', motiv.status === 200 && /<svg/.test(motiv.text), motiv.status);
+    k['entwurf.speichern'](p1.id, 'seiten', e.seiten);
+    await k['veroeffentlichen'](p1.id);
+
     P.abschnitt('Medien');
     const png = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
     const m = await k['medien.hochladen'](p1.id, { dataUrl: png, name: 'logo.png', kind: 'logo' });

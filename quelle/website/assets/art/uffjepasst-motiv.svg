@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 720" role="img" aria-label="Sprechblase mit Ausrufezeichen und Absperrband">
+  <defs>
+    <pattern id="band" width="56" height="56" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="28" height="56" fill="#111"/><rect x="28" width="28" height="56" fill="#ffd23f"/>
+    </pattern>
+  </defs>
+  <!-- harter Versatz-Schatten -->
+  <path d="M178 86 H682 A84 84 0 0 1 766 170 V476 A84 84 0 0 1 682 560 H372 L222 676 L250 560 H178 A84 84 0 0 1 94 476 V170 A84 84 0 0 1 178 86 Z" fill="#111"/>
+  <!-- Sprechblase -->
+  <path d="M150 58 H654 A84 84 0 0 1 738 142 V448 A84 84 0 0 1 654 532 H344 L194 648 L222 532 H150 A84 84 0 0 1 66 448 V142 A84 84 0 0 1 150 58 Z" fill="#fff6d2" stroke="#111" stroke-width="22" stroke-linejoin="round"/>
+  <!-- Ausrufezeichen -->
+  <path d="M362 132 H442 L426 362 H378 Z" fill="#e63b2e" stroke="#111" stroke-width="14" stroke-linejoin="round"/>
+  <circle cx="402" cy="438" r="40" fill="#e63b2e" stroke="#111" stroke-width="14"/>
+  <!-- Bewegungsstriche -->
+  <g stroke="#111" stroke-width="16" stroke-linecap="round">
+    <path d="M210 190 L262 220"/><path d="M196 284 H254"/><path d="M594 190 L542 220"/><path d="M608 284 H550"/>
+  </g>
+  <!-- Absperrband quer -->
+  <g transform="rotate(-8 400 610)">
+    <rect x="-60" y="578" width="920" height="70" fill="url(#band)" stroke="#111" stroke-width="10"/>
+  </g>
+</svg>

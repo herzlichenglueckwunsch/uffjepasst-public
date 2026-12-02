@@ -15,7 +15,7 @@ declare(strict_types=1);
 define('SIS_ROOT', dirname(__DIR__));
 define('SIS_APP', __DIR__);
 define('SIS_DATA', SIS_ROOT . '/_data');
-define('SIS_VERSION', '2.2.0');
+define('SIS_VERSION', '2.3.0');
 
 error_reporting(E_ALL);
 ini_set('display_errors', '0');

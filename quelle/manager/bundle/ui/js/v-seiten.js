@@ -21,11 +21,13 @@
   M.vorschauDokument = function (page, design, extra) {
     var e = S.projekt.entwurf;
     var don = e.sponsoren && e.sponsoren.donate && e.sponsoren.donate.url ? '<p class="spenden"><a class="btn btn-primary" href="#">' + B.esc(e.sponsoren.donate.text || 'Unterstützen') + '</a></p>' : '';
+    // Mitgelieferte Grafiken (assets/art) aus dem lokalen Website-Code zeigen – auch vor dem Update der Website
+    var artBase = S.info.fontBase.replace(/fonts\/$/, 'art/');
     return B.previewDocument({
       site: e.site, layout: e.layout, page: page, basis: M.basis() + '/', siteCss: siteCss,
       themeCss: SisTheme.toCss(design || e.design, S.info.katalog, { fontBase: S.info.fontBase, extra: extra != null ? extra : e.designExtra || '' }),
       sponsorenHtml: sponsorenVorschau(), spendenHtml: don,
-    });
+    }).split('"/assets/art/').join('"' + artBase);
   };
   M.siteCssLaden = async function () { if (siteCss == null) siteCss = await M.k('app.siteCss'); return siteCss; };
 
@@ -88,6 +90,13 @@
         links.appendChild(liste);
         links.appendChild(h('div', { class: 'zeile', style: { margin: '12px 0 18px' } }, M.knopf('Baustein hinzufügen', function () { bausteinWahl(s); }, 'primaer klein', 'plus')));
 
+        // Startseite und Info: auf eine Vorlage (Standard oder uffjepasst-Stil) zurücksetzen
+        if (s.slug === '' || s.slug === 'info') {
+          links.appendChild(h('div', { class: 'zeile', style: { marginBottom: '12px' } },
+            h('span', { class: 'hinweis' }, 'Vorlage:'),
+            M.aktion('uffjepasst-Stil', function () { return vorlageEinsetzen(s, 'uffjepasst'); }, 'klein'),
+            M.aktion('schlicht', function () { return vorlageEinsetzen(s, ''); }, 'klein leise')));
+        }
         var einst = h('details', { class: 'karte', style: { padding: '12px 14px' } }, h('summary', { style: { cursor: 'pointer', fontWeight: 700 } }, 'Einstellungen dieser Seite'));
         s.meta = s.meta || {};
         einst.appendChild(h('div', { style: { marginTop: '12px' } },
@@ -100,6 +109,13 @@
             S.projekt.entwurf.seiten = seiten().filter(function (x) { return x !== s; }); Z.slug = ''; speichern(); zeichne();
           }, 'gefahr klein', 'weg') : null));
         links.appendChild(einst);
+      }
+      async function vorlageEinsetzen(s, stil) {
+        if (!await M.frage('„' + seitenName(s) + '“ neu aus Vorlage füllen?', 'Die Bausteine dieser Seite werden durch die Vorlage' + (stil ? ' im uffjepasst-Stil (Motiv, Sticker, Laufband, Zahlen)' : '') + ' ersetzt. Bis zum Veröffentlichen ist es nur ein Entwurf.', 'Ersetzen')) return;
+        var neu = (await M.k('entwurf.standardseiten', S.projekt.id, s.slug, stil))[0];
+        s.blocks = neu.blocks; Z.offen = {};
+        speichern(); zeichne();
+        M.toast(stil ? 'Vorlage eingesetzt. Passt am besten zum Design-Stil „uffjepasst“.' : 'Vorlage eingesetzt.');
       }
       function blockTitel(b) { return b.titel || b.text && String(b.text).slice(0, 60) || b.frage || ''; }
       function blockEditor(s, b, i) {

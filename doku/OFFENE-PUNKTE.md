@@ -1,4 +1,15 @@
-# Stand & offene Punkte (Version 2.2.0)
+# Stand & offene Punkte (Version 2.3.0)
+
+## Neu in 2.3.0 (Design uffjepasst)
+
+| Was | Wo |
+|---|---|
+| **Eigenes Motiv und Logo**: Sprechblase mit Ausrufezeichen auf Absperrband (`/assets/art/uffjepasst-motiv.svg`), Logo und App-Icons (`uffjepasst-zeichen.svg`, PNG 32–512). Neue Projekte mit Startdesign „uffjepasst“ bekommen beides automatisch. | Website |
+| **Vorlage „uffjepasst-Stil“** für Startseite und `/info`: Aufmacher mit Motiv daneben und rundem Sticker, schräges Laufband, nummerierte Schritte, dunkler Zahlen-Block, Notruf-Hinweis. Bestehende Seiten per Knopf umstellen (oder zurück auf „schlicht“). | Seiten → Startseite / Info → „Vorlage:“ |
+| **Neue Bausteine**: *Laufband* (Text läuft als Band durch, schräg, 3 Tempi, steht still bei „Bewegung reduzieren“), *Zahlen* (große Kennzahlen), *Grafik groß* (Bild/Motiv mit Kippen und hartem Schatten). Aufmacher: neu *Bild daneben* und *Sticker*. | Seiten → Baustein hinzufügen |
+| Leerer Sponsoren-Block wird auf der Website nicht mehr als leere Fläche angezeigt. | Website |
+
+Alle neuen Teile funktionieren mit jedem Design (Farben kommen aus dem Preset).
 
 ## Neu in 2.2.0 („uffjepasst“)
 
@@ -22,7 +33,7 @@ Aus 2.1.0: Verschlüsselung ohne sodium, CDN-sichere Missbrauchsbremse, sitemap.
 
 ## Bitte selbst testen (Betreiber)
 
-1. **Website-Code auf 2.2.0 bringen – bei jeder Domain** (System → „Website-Code aktualisieren“). Danach Testmeldung und **Test-Notruf** auf einem Test-Event: Kommt die Rückmeldung „gesehen“, wenn du in der Team-App „Ich kümmere mich“ drückst? Kommt nach 3 Minuten ohne Übernahme die Eskalation?
+1. **Website-Code auf 2.3.0 bringen – bei jeder Domain** (System → „Website-Code aktualisieren“). Danach Testmeldung und **Test-Notruf** auf einem Test-Event: Kommt die Rückmeldung „gesehen“, wenn du in der Team-App „Ich kümmere mich“ drückst? Kommt nach 3 Minuten ohne Übernahme die Eskalation?
 2. **Echte Zustellung**: Push auf Android und iPhone, SMS mit echtem Anbieter, E-Mail über SMTP (Hostinger-Postfach).
 3. **Zwei-Faktor** einmal mit deinem Handy einrichten und wieder anmelden.
 4. Rechtstexte (inkl. `/avv`) prüfen lassen.

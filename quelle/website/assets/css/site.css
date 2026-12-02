@@ -307,3 +307,61 @@ input[type="file"]::file-selector-button { font: inherit; font-weight: 700; colo
 .notruf-status.ok::before { content: "✓ "; }
 @keyframes sis-puls { 50% { opacity: .25; } }
 @media (prefers-reduced-motion: reduce) { .notruf-status.warte::before { animation: none; } }
+
+/* ---------- Ausdrucksstarke Bausteine (Laufband, Zahlen, Grafik, Sticker) ---- */
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Laufband: Text läuft wie Absperrband quer über die Seite */
+.blk-laufband { padding: clamp(1rem, 0.5rem + 2vw, 2.2rem) 0; overflow: hidden; }
+.blk + .blk-laufband, .blk-laufband + .blk { padding-top: 0; }
+.laufband { background: var(--fg); color: var(--bg); overflow: hidden; white-space: nowrap; border-block: 3px solid var(--fg);
+  font-family: var(--font-head); font-weight: var(--head-weight, 700); text-transform: uppercase; letter-spacing: 0.04em;
+  font-size: clamp(1.15rem, 0.9rem + 1.3vw, 2rem); line-height: 1; padding: 0.6em 0; }
+.blk-laufband.ton-akzent { background: transparent; }
+.blk-laufband.ton-akzent .laufband { background: var(--accent); color: var(--accent-fg); border-color: var(--fg); }
+.blk-laufband.schraeg .laufband { transform: rotate(-2deg) scale(1.05); }
+.laufband-spur { display: inline-flex; animation: sis-lauf 40s linear infinite; }
+.tempo-langsam .laufband-spur { animation-duration: 70s; }
+.tempo-schnell .laufband-spur { animation-duration: 22s; }
+.laufband-teil { display: inline-flex; align-items: center; flex: none; }
+.laufband-teil > span { padding: 0 0.7em; }
+.laufband-stern { color: var(--accent-2, var(--accent)); }
+.blk-laufband.ton-akzent .laufband-stern { color: var(--accent-fg); }
+@keyframes sis-lauf { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .laufband-spur { animation: none; } }
+
+/* Große Zahlen */
+.zahlen { display: grid; gap: clamp(1.2rem, 1rem + 2vw, 2.5rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); margin-top: 1.5rem; }
+.zahl-eintrag { border-top: var(--btn-border, 2px) solid var(--fg); padding-top: 0.9rem; }
+.zahl { display: block; font-family: var(--font-head); font-weight: var(--head-weight, 700); text-transform: var(--head-case, none);
+  font-size: clamp(3rem, 2rem + 4.5vw, 6.2rem); line-height: 0.9; letter-spacing: var(--head-tracking, -0.02em); }
+.zahl-text { display: block; margin-top: 0.6rem; color: var(--muted); max-width: 22ch; }
+.ton-dunkel .zahl-eintrag, .ton-akzent .zahl-eintrag { border-color: currentColor; }
+.ton-dunkel .zahl-text { color: color-mix(in srgb, var(--bg) 72%, transparent); }
+.ton-akzent .zahl-text { color: var(--accent-fg); }
+
+/* Grafik groß, optional schräg mit hartem Schatten */
+.grafik { margin: 0 auto; }
+.blk-grafik.breite-mittel .grafik { max-width: 760px; }
+.blk-grafik.breite-schmal .grafik { max-width: 460px; }
+.grafik img { display: block; width: 100%; height: auto; }
+.blk-grafik.kippen .grafik { transform: rotate(-2.5deg); }
+.blk-grafik.hart .grafik img { filter: drop-shadow(10px 10px 0 var(--fg)); }
+
+/* Aufmacher mit Bild daneben */
+.blk-hero.mit-seitenbild .blk-inner { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(1.5rem, 1rem + 3vw, 4rem); align-items: center; }
+.blk-hero.mit-seitenbild .hero-bild { margin-top: 0; border-radius: 0; overflow: visible; }
+.blk-hero.mit-seitenbild .hero-bild img { transform: rotate(3deg); }
+@media (max-width: 760px) { .blk-hero.mit-seitenbild .blk-inner { grid-template-columns: 1fr; } .blk-hero.mit-seitenbild .hero-bild { max-width: 360px; } }
+
+/* Sticker: runder Stempel am Aufmacher */
+.blk-hero .blk-inner { position: relative; }
+.sticker { position: absolute; z-index: 2; top: -1.5rem; right: 0; width: 8.6rem; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; text-align: center;
+  padding: 1rem; background: var(--fg); color: var(--bg); border: 3px solid var(--bg); box-shadow: 0 0 0 3px var(--fg), 5px 5px 0 3px var(--accent-2, var(--accent));
+  font-family: var(--font-head); font-weight: var(--head-weight, 700); text-transform: uppercase; font-size: 0.95rem; line-height: 1.05; letter-spacing: 0.03em;
+  transform: rotate(12deg); }
+.blk-hero.mit-seitenbild .sticker { left: 52%; right: auto; top: -2rem; }
+@media (max-width: 760px) { .sticker, .blk-hero.mit-seitenbild .sticker { position: relative; top: auto; left: auto; right: auto; width: 6.8rem; font-size: 0.78rem; margin: 0 0 1.2rem auto; } }
+
+/* Sponsoren-Baustein ohne aktive Sponsoren: keine leere Fläche */
+.blk-sponsoren:has(> .blk-inner:empty) { display: none; }

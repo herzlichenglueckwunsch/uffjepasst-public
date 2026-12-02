@@ -91,7 +91,9 @@ Vorlagen, aber keine Rechtsberatung – einmal prüfen lassen.
   Ebenen-Schatten), Favicon.
   „Farben aus einer Grafik übernehmen“ liest Farben aus deinem SVG.
 - **Seiten**: Startseite, `/info` (Präsentation/Bewerbung), eigene Seiten.
-  Aus Bausteinen (Aufmacher, Karten, Schritte, Preise, FAQ, Bild+Text …).
+  Aus Bausteinen (Aufmacher, Karten, Schritte, Preise, FAQ, Bild+Text,
+  Laufband, Zahlen, Grafik groß …). Startseite und Info lassen sich per
+  „Vorlage: uffjepasst-Stil“ auf den Hausstil mit Motiv, Sticker und Laufband setzen.
   Rechts siehst du sofort die Vorschau – genau so, wie es online aussieht.
 - Alles ist erst ein **Entwurf**. Online erst nach **Veröffentlichen**.
 

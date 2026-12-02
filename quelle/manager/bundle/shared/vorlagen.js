@@ -160,6 +160,38 @@
     ];
   }
 
+  /* Startseite und Info im uffjepasst-Stil: Motiv, Sticker, Laufband, große Zahlen */
+  var MOTIV = { url: '/assets/art/uffjepasst-motiv.svg', w: 800, h: 720 };
+  function startUffjepasst(x) {
+    return [
+      { typ: 'hero', eyebrow: 'Awareness auf Veranstaltungen', titel: 'Nicht okay? Sag was.', text: 'Melde es anonym – ohne App, ohne Konto. Das Awareness-Team vor Ort bekommt es sofort aufs Handy.',
+        codeFeld: true, bild: MOTIV, bildAlt: '', bildSeite: true, sticker: 'Anonym & ohne App', knoepfe: [] },
+      { typ: 'laufband', text: 'Uffjepasst aufeinander · Anonym melden · Keine Cookies · Keine IP-Adressen · Hilfe kommt', schraeg: true, tempo: 'normal' },
+      { typ: 'schritte', titel: 'So einfach geht’s', items: [
+        { titel: 'QR-Code scannen', text: 'Hängt überall auf der Veranstaltung. Oder Event-Code oben eintippen.' },
+        { titel: 'Schreiben, was los ist', text: 'Kein Name, kein Konto. Ort und Foto nur, wenn du magst.' },
+        { titel: 'Das Team kommt', text: 'Sofort aufs Handy – im Notfall per Alarm. Du siehst, wenn jemand übernimmt.' },
+      ] },
+      { typ: 'zahlen', titel: 'Was wir nicht wissen wollen', stil: { ton: 'dunkel' }, items: [
+        { zahl: '0', text: 'Cookies auf dieser Seite' }, { zahl: '0', text: 'gespeicherte IP-Adressen' },
+        { zahl: '0', text: 'Namen oder Telefonnummern von dir' }, { zahl: x.tage + ' T.', text: 'dann ist alles automatisch gelöscht' },
+      ] },
+      { typ: 'text', titel: 'Akute Gefahr?', text: 'Bei Lebensgefahr wähle **112**, bei einer Straftat **110**. Diese Seite ersetzt keinen Notruf.', stil: { ton: 'flaeche' } },
+      { typ: 'sponsoren', titel: '' },
+    ];
+  }
+  function infoUffjepasst(x) {
+    var b = info(x);
+    b[0] = Object.assign({}, b[0], { titel: 'Awareness mit Ansage.', bild: MOTIV, bildAlt: '', bildSeite: true, sticker: 'Deutsch & English' });
+    b.splice(1, 0, { typ: 'laufband', text: 'QR-Code pro Event · Notruf-Knopf · Push & SMS · Eskalation · Deutsch & Englisch · Ohne Tracking', schraeg: true, tempo: 'normal' });
+    b.splice(3, 0, { typ: 'zahlen', titel: 'In Zahlen', stil: { ton: 'dunkel' }, items: [
+      { zahl: '1', text: 'QR-Code pro Event – Flyer druckfertig' }, { zahl: '3 Min.', text: 'bis das ganze Team alarmiert ist, wenn niemand reagiert' },
+      { zahl: '2', text: 'Sprachen auf der Meldeseite' }, { zahl: '0', text: 'Tracker, Cookies, IP-Adressen' },
+    ] });
+    return b;
+  }
+  var STILE = { uffjepasst: { '': startUffjepasst, info: infoUffjepasst } };
+
   var SEITEN = [
     { slug: '', titel: 'Startseite', kind: 'landing', bau: start },
     { slug: 'info', titel: 'Info', kind: 'info', bau: info },
@@ -171,10 +203,12 @@
   ];
 
   /** Alle Standardseiten oder nur eine (slug). */
+  /* d.stil = 'uffjepasst' liefert Startseite und Info im passenden Stil */
   function seiten(d, nurSlug) {
     var x = daten(d);
+    var stil = STILE[(d && d.stil) || ''] || {};
     return SEITEN.filter(function (s) { return nurSlug === undefined || s.slug === nurSlug; }).map(function (s) {
-      return { slug: s.slug, title: s.titel, kind: s.kind, blocks: s.bau(x), css: '', meta: { description: '' }, published: true };
+      return { slug: s.slug, title: s.titel, kind: s.kind, blocks: (stil[s.slug] || s.bau)(x), css: '', meta: { description: '' }, published: true };
     });
   }
 
@@ -194,5 +228,5 @@
     return m.filter(function (v, i) { return m.indexOf(v) === i; });
   }
 
-  return { seiten: seiten, layout: layout, offenePlatzhalter: offenePlatzhalter, SEITEN: SEITEN.map(function (s) { return { slug: s.slug, titel: s.titel, kind: s.kind }; }) };
+  return { STILE: Object.keys(STILE), seiten: seiten, layout: layout, offenePlatzhalter: offenePlatzhalter, SEITEN: SEITEN.map(function (s) { return { slug: s.slug, titel: s.titel, kind: s.kind }; }) };
 }));

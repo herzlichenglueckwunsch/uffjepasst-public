@@ -84,11 +84,14 @@ neue exe verteilen – alles andere geht über Updates.
 - Design: `design.stil` → `stilCss()` in `shared/theme.js` (nur Selektoren, keine Inline-Stile).
 - Manager-Name: sichtbar „uffjepasst Manager“ (`build.productName`), **intern bleibt `productName` = „sicherissicher Manager“**. Der interne Name bestimmt Datenordner und Windows-Schlüsselschutz (safeStorage liest seinen Schlüssel aus „Local State“ des Standardordners, schon bevor `main.js` läuft) – ein neuer Name machte alle gespeicherten Schlüssel unlesbar. Auch die appId bleibt, damit das Setup die alte Version ersetzt.
 
-## Stand der Tests (Version 2.2.0)
+- Hausstil-Grafiken liegen in `website/assets/art/` (SVG-Quellen, PNG-Icons mit sharp gerendert). Die Seitenvorlagen im Stil stehen in `shared/vorlagen.js` (`STILE.uffjepasst`), ausgewählt über `stil` beim Erzeugen; die Manager-Vorschau biegt `/assets/art/` auf die gebündelten Dateien um.
+
+## Stand der Tests (Version 2.3.0)
 - Website: 155/155 – mit und ohne sodium (`SIS_OHNE=sodium`).
-- Manager-Kern: 63/63 (FTP-Installation, Veröffentlichen, Konflikt mehrerer Manager, Layout-CSS,
-  AV-Vertrag, Medien, eigene Schriften, Code-Update, Domainwechsel, Sicherung, signierte Updates).
-- Oberfläche: alle Bereiche, neue Bereiche (Layout, Englisch, Eskalation/SMTP, Übernahme), Exporte, gebaute exe.
+- Manager-Kern: 68/68 (FTP-Installation, Veröffentlichen, Konflikt mehrerer Manager, Layout-CSS,
+  AV-Vertrag, Medien, eigene Schriften, uffjepasst-Vorlage + neue Bausteine ohne Inline-Stile,
+  Code-Update, Domainwechsel, Sicherung, signierte Updates).
+- Oberfläche: alle Bereiche, neue Bereiche (Layout, Englisch, Eskalation/SMTP, Übernahme, Stil-Vorlage `schritte-stil.js`), Exporte, gebaute exe.
 - **Nicht getestet:** echte SMS, echte Push-Zustellung, echter SMTP-Server, Authenticator-App am Handy.
 
 Offene Punkte und Vorschläge: [OFFENE-PUNKTE.md](OFFENE-PUNKTE.md).

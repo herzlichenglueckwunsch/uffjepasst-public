@@ -77,14 +77,18 @@ module.exports = function setup(ctx) {
   /* ------------------------------------------------ Entwürfe */
   function standardEntwurf(d) {
     const name = d.name || 'uffjepasst';
+    const uff = d.preset === 'uffjepasst';
+    const layout = Vorlagen.layout();
+    if (uff) layout.logo = { url: '/assets/art/uffjepasst-zeichen.svg', w: 256, h: 256 };
     return {
       site: { name, tagline: 'Anonym melden. Schnell Hilfe bekommen.', contact_email: d.kontaktEmail || '', lang: 'de' },
       seo: { description: '', image: '' },
       design: Theme.normalize({ preset: d.preset || 'nacht' }),
       designExtra: '',
-      layout: Vorlagen.layout(),
-      icons: null,
-      seiten: Vorlagen.seiten({ name, domain: d.domain, betreiber: { email: d.kontaktEmail } }),
+      layout,
+      // Hausstil uffjepasst: Logo und Icons liegen schon im Website-Code (assets/art)
+      icons: uff ? { svg: '/assets/art/uffjepasst-zeichen.svg', png32: '/assets/art/uffjepasst-32.png', apple: '/assets/art/uffjepasst-180.png', i192: '/assets/art/uffjepasst-192.png', i512: '/assets/art/uffjepasst-512.png' } : null,
+      seiten: Vorlagen.seiten({ name, domain: d.domain, betreiber: { email: d.kontaktEmail }, stil: uff ? 'uffjepasst' : '' }),
       sponsoren: { title: 'Unterstützt von', items: [], donate: { text: 'Unterstützen', url: '' } },
       recht: { betreiber: { email: d.kontaktEmail || '' }, hoster: {} },
     };
@@ -298,10 +302,10 @@ module.exports = function setup(ctx) {
       store.save(p);
       return h['projekt.get'](id);
     },
-    'entwurf.standardseiten': (id, nurSlug) => {
+    'entwurf.standardseiten': (id, nurSlug, stil) => {
       const p = store.get(id);
       const r = p.entwurf.recht || {};
-      const neu = Vorlagen.seiten({ name: p.entwurf.site.name, domain: p.domain, betreiber: r.betreiber, hoster: r.hoster, sms: r.sms, aufbewahrung: r.aufbewahrung }, nurSlug);
+      const neu = Vorlagen.seiten({ name: p.entwurf.site.name, domain: p.domain, betreiber: r.betreiber, hoster: r.hoster, sms: r.sms, aufbewahrung: r.aufbewahrung, stil: stil || '' }, nurSlug);
       return neu;
     },
     'veroeffentlichen': (id, teile, erzwingen) => veroeffentlichen(id, teile, erzwingen),
