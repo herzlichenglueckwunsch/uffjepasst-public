@@ -2,6 +2,8 @@
 
 *(früher „sicherissicher“ / „safe space for all“)*
 
+Erste Version (Node.js-Server, v0.1.0): [herzlichenglueckwunsch/sicherissicher](https://github.com/herzlichenglueckwunsch/sicherissicher)
+
 Anonyme Meldestelle und Notruf-Alarm für Awareness-Teams auf Veranstaltungen.
 Gäste scannen einen QR-Code, melden anonym (ohne Konto, ohne Cookies, ohne
 IP-Speicherung) – das Awareness-Team bekommt es per Push und SMS aufs Handy.
